@@ -1,0 +1,73 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+
+abstract class Transaction {
+    - amount : int
+    - category : String
+    - date : String
+    - note : String
+
+    + Transaction(amount : int, category : String, date : String, note : String)
+    + getAmount() : int
+    + getCategory() : String
+    + getDate() : String
+    + getNote() : String
+    {abstract} + getType() : String
+    {abstract} + getNetAmount() : int
+}
+
+class Income {
+    + Income(amount : int, category : String, date : String, note : String)
+    + getType() : String
+    + getNetAmount() : int
+}
+
+class Expense {
+    + Expense(amount : int, category : String, date : String, note : String)
+    + getType() : String
+    + getNetAmount() : int
+}
+
+class AccountingSystem {
+    - records : ArrayList<Transaction>
+
+    + AccountingSystem()
+    + addIncome(amount : int, category : String, date : String, note : String) : String
+    + addExpense(amount : int, category : String, date : String, note : String) : String
+    + getRecords() : ArrayList<Transaction>
+    + getRecords(category : String) : ArrayList<Transaction>
+    + getTotalIncome() : int
+    + getTotalExpense() : int
+    + getBalance() : int
+    + isValidCategory(category : String) : boolean
+    - isIncomeCategory(category : String) : boolean
+    - isExpenseCategory(category : String) : boolean
+}
+
+class Main {
+    {static} + main(args : String[]) : void
+}
+
+class AcceptanceCheck {
+    {static} + main(args : String[]) : void
+    {static} - ac11() : boolean
+    {static} - ac12() : boolean
+    {static} - ac13() : boolean
+    {static} - ac21() : boolean
+    {static} - ac22() : boolean
+    {static} - ac23() : boolean
+    {static} - ac31() : boolean
+    {static} - ac32() : boolean
+    {static} - ac33() : boolean
+}
+
+Transaction <|-- Income
+Transaction <|-- Expense
+
+AccountingSystem "1" o-- "0..*" Transaction
+
+Main ..> AccountingSystem
+AcceptanceCheck ..> AccountingSystem
+
+@enduml
