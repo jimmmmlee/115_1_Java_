@@ -33,6 +33,16 @@ public class AccountingSystem {
         return new ArrayList<Transaction>(records);
     }
 
+    public ArrayList<Transaction> getRecords(String category) {
+        ArrayList<Transaction> matchingRecords = new ArrayList<Transaction>();
+        for (Transaction record : records) {
+            if (record.getCategory().equals(category)) {
+                matchingRecords.add(record);
+            }
+        }
+        return matchingRecords;
+    }
+
     public int getBalance() {
         int balance = 0;
         for (Transaction record : records) {

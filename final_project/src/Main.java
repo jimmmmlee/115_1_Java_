@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
@@ -10,6 +11,9 @@ public class Main {
             System.out.println("========== 個人記帳管理系統 ==========");
             System.out.println("1. 新增收入");
             System.out.println("2. 新增支出");
+            System.out.println("3. 查詢全部紀錄");
+            System.out.println("4. 依類別查詢紀錄");
+            System.out.println("5. 查看收支統計");
             System.out.println("0. 離開系統");
             System.out.print("請選擇：");
             int choice = scanner.nextInt();
@@ -42,9 +46,51 @@ public class Main {
                     result = accountingSystem.addExpense(amount, category, date, note);
                 }
                 System.out.println(result);
+            } else if (choice == 3) {
+                System.out.println(getAllRecordsResponse(accountingSystem));
+            } else if (choice == 4) {
+                System.out.println("所有類別：薪資、獎金、其他收入、餐飲、交通、娛樂、購物、生活、其他支出");
+                System.out.print("請輸入完整類別名稱：");
+                String category = scanner.nextLine();
+                System.out.println(getCategoryRecordsResponse(accountingSystem, category));
             }
         }
 
         scanner.close();
+    }
+
+    static String getAllRecordsResponse(AccountingSystem accountingSystem) {
+        if (accountingSystem.getRecords().isEmpty()) {
+            return "目前沒有記帳紀錄";
+        }
+
+        String result = "";
+        for (Transaction record : accountingSystem.getRecords()) {
+            if (!result.isEmpty()) {
+                result += System.lineSeparator();
+            }
+            result += record.toDisplayString();
+        }
+        return result;
+    }
+
+    static String getCategoryRecordsResponse(AccountingSystem accountingSystem, String category) {
+        if (!accountingSystem.isValidCategory(category)) {
+            return "拒絕：無效的類別";
+        }
+
+        ArrayList<Transaction> records = accountingSystem.getRecords(category);
+        if (records.isEmpty()) {
+            return "查無該類別紀錄";
+        }
+
+        String result = "";
+        for (Transaction record : records) {
+            if (!result.isEmpty()) {
+                result += System.lineSeparator();
+            }
+            result += record.toDisplayString();
+        }
+        return result;
     }
 }

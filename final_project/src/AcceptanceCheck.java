@@ -25,7 +25,28 @@ public class AcceptanceCheck {
             System.out.println("AC-1.3 FAIL");
         }
 
-        System.out.println("通過 " + passed + " / 3 條");
+        if (ac21()) {
+            System.out.println("AC-2.1 PASS");
+            passed++;
+        } else {
+            System.out.println("AC-2.1 FAIL");
+        }
+
+        if (ac22()) {
+            System.out.println("AC-2.2 PASS");
+            passed++;
+        } else {
+            System.out.println("AC-2.2 FAIL");
+        }
+
+        if (ac23()) {
+            System.out.println("AC-2.3 PASS");
+            passed++;
+        } else {
+            System.out.println("AC-2.3 FAIL");
+        }
+
+        System.out.println("通過 " + passed + " / 6 條");
     }
 
     private static boolean ac11() {
@@ -81,5 +102,66 @@ public class AcceptanceCheck {
                 && amountErrorHasPriority
                 && system.getRecords().size() == originalCount
                 && system.getBalance() == originalBalance;
+    }
+
+    private static boolean ac21() {
+        AccountingSystem system = new AccountingSystem();
+        system.addExpense(150, "餐飲", "2026-12-17", "午餐");
+        system.addExpense(50, "交通", "2026-12-18", "");
+        system.addExpense(100, "餐飲", "2026-12-19", "晚餐");
+
+        ArrayList<Transaction> records = system.getRecords();
+        return records.size() == 3
+                && records.get(0).getAmount() == 150
+                && records.get(0).getCategory().equals("餐飲")
+                && records.get(0).getDate().equals("2026-12-17")
+                && records.get(0).getNote().equals("午餐")
+                && records.get(0).getType().equals("支出")
+                && records.get(0).toDisplayString().equals("2026-12-17｜支出｜餐飲｜150 元｜午餐")
+                && records.get(1).getAmount() == 50
+                && records.get(1).getCategory().equals("交通")
+                && records.get(1).getDate().equals("2026-12-18")
+                && records.get(1).getNote().equals("")
+                && records.get(1).toDisplayString().equals("2026-12-18｜支出｜交通｜50 元｜無")
+                && records.get(2).getAmount() == 100
+                && records.get(2).getCategory().equals("餐飲")
+                && records.get(2).getDate().equals("2026-12-19")
+                && records.get(2).getNote().equals("晚餐")
+                && records.get(2).toDisplayString().equals("2026-12-19｜支出｜餐飲｜100 元｜晚餐")
+                && system.getRecords().get(1).getNote().equals("");
+    }
+
+    private static boolean ac22() {
+        AccountingSystem system = new AccountingSystem();
+        system.addExpense(150, "餐飲", "2026-12-17", "午餐");
+        system.addExpense(50, "交通", "2026-12-18", "");
+        system.addExpense(100, "餐飲", "2026-12-19", "晚餐");
+
+        ArrayList<Transaction> records = system.getRecords("餐飲");
+        return records.size() == 2
+                && records.get(0).getAmount() == 150
+                && records.get(0).getCategory().equals("餐飲")
+                && records.get(0).getDate().equals("2026-12-17")
+                && records.get(1).getAmount() == 100
+                && records.get(1).getCategory().equals("餐飲")
+                && records.get(1).getDate().equals("2026-12-19")
+                && Main.getCategoryRecordsResponse(system, "餐飲").equals(
+                        "2026-12-17｜支出｜餐飲｜150 元｜午餐" + System.lineSeparator()
+                                + "2026-12-19｜支出｜餐飲｜100 元｜晚餐");
+    }
+
+    private static boolean ac23() {
+        AccountingSystem system = new AccountingSystem();
+        system.addExpense(50, "餐飲", "2026-12-17", "午餐");
+        boolean noEntertainmentRecords = Main.getCategoryRecordsResponse(system, "娛樂")
+                .equals("查無該類別紀錄");
+        boolean invalidCategoryRejected = Main.getCategoryRecordsResponse(system, "不存在的類別")
+                .equals("拒絕：無效的類別");
+
+        AccountingSystem emptySystem = new AccountingSystem();
+        boolean emptyAllRecords = Main.getAllRecordsResponse(emptySystem)
+                .equals("目前沒有記帳紀錄");
+
+        return noEntertainmentRecords && invalidCategoryRejected && emptyAllRecords;
     }
 }
