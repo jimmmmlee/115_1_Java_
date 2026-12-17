@@ -15,6 +15,7 @@ abstract class Transaction {
     + getNote() : String
     {abstract} + getType() : String
     {abstract} + getNetAmount() : int
+    + toDisplayString() : String
 }
 
 class Income {
@@ -47,6 +48,9 @@ class AccountingSystem {
 
 class Main {
     {static} + main(args : String[]) : void
+    {static} ~ getAllRecordsResponse(accountingSystem : AccountingSystem) : String
+    {static} ~ getCategoryRecordsResponse(accountingSystem : AccountingSystem, category : String) : String
+    {static} ~ getStatisticsResponse(accountingSystem : AccountingSystem) : String
 }
 
 class AcceptanceCheck {
