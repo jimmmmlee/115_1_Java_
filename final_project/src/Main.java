@@ -53,6 +53,8 @@ public class Main {
                 System.out.print("請輸入完整類別名稱：");
                 String category = scanner.nextLine();
                 System.out.println(getCategoryRecordsResponse(accountingSystem, category));
+            } else if (choice == 5) {
+                System.out.println(getStatisticsResponse(accountingSystem));
             }
         }
 
@@ -92,5 +94,15 @@ public class Main {
             result += record.toDisplayString();
         }
         return result;
+    }
+
+    static String getStatisticsResponse(AccountingSystem accountingSystem) {
+        if (accountingSystem.getRecords().isEmpty()) {
+            return "目前沒有記帳紀錄";
+        }
+
+        return "總收入：" + accountingSystem.getTotalIncome() + " 元" + System.lineSeparator()
+                + "總支出：" + accountingSystem.getTotalExpense() + " 元" + System.lineSeparator()
+                + "目前餘額：" + accountingSystem.getBalance() + " 元";
     }
 }

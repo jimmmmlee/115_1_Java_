@@ -46,7 +46,28 @@ public class AcceptanceCheck {
             System.out.println("AC-2.3 FAIL");
         }
 
-        System.out.println("通過 " + passed + " / 6 條");
+        if (ac31()) {
+            System.out.println("AC-3.1 PASS");
+            passed++;
+        } else {
+            System.out.println("AC-3.1 FAIL");
+        }
+
+        if (ac32()) {
+            System.out.println("AC-3.2 PASS");
+            passed++;
+        } else {
+            System.out.println("AC-3.2 FAIL");
+        }
+
+        if (ac33()) {
+            System.out.println("AC-3.3 PASS");
+            passed++;
+        } else {
+            System.out.println("AC-3.3 FAIL");
+        }
+
+        System.out.println("通過 " + passed + " / 9 條");
     }
 
     private static boolean ac11() {
@@ -163,5 +184,56 @@ public class AcceptanceCheck {
                 .equals("目前沒有記帳紀錄");
 
         return noEntertainmentRecords && invalidCategoryRejected && emptyAllRecords;
+    }
+
+    private static boolean ac31() {
+        AccountingSystem system = new AccountingSystem();
+        system.addIncome(10000, "薪資", "2026-12-17", "");
+        system.addIncome(5000, "獎金", "2026-12-17", "");
+
+        return system.getTotalIncome() == 15000
+                && system.getTotalExpense() == 0
+                && system.getBalance() == 15000
+                && Main.getStatisticsResponse(system).equals(
+                        "總收入：15000 元" + System.lineSeparator()
+                                + "總支出：0 元" + System.lineSeparator()
+                                + "目前餘額：15000 元");
+    }
+
+    private static boolean ac32() {
+        AccountingSystem system = new AccountingSystem();
+        system.addIncome(10000, "薪資", "2026-12-17", "");
+        system.addExpense(2000, "餐飲", "2026-12-17", "");
+        system.addExpense(500, "交通", "2026-12-17", "");
+
+        boolean firstStatisticsCorrect = system.getTotalIncome() == 10000
+                && system.getTotalExpense() == 2500
+                && system.getBalance() == 7500
+                && Main.getStatisticsResponse(system).equals(
+                        "總收入：10000 元" + System.lineSeparator()
+                                + "總支出：2500 元" + System.lineSeparator()
+                                + "目前餘額：7500 元");
+
+        system.addExpense(8000, "購物", "2026-12-17", "");
+        return firstStatisticsCorrect
+                && system.getTotalIncome() == 10000
+                && system.getTotalExpense() == 10500
+                && system.getBalance() == -500
+                && Main.getStatisticsResponse(system).equals(
+                        "總收入：10000 元" + System.lineSeparator()
+                                + "總支出：10500 元" + System.lineSeparator()
+                                + "目前餘額：-500 元");
+    }
+
+    private static boolean ac33() {
+        AccountingSystem system = new AccountingSystem();
+        int originalCount = system.getRecords().size();
+        int originalBalance = system.getBalance();
+
+        return Main.getStatisticsResponse(system).equals("目前沒有記帳紀錄")
+                && system.getRecords().size() == originalCount
+                && system.getBalance() == originalBalance
+                && system.getTotalIncome() == 0
+                && system.getTotalExpense() == 0;
     }
 }

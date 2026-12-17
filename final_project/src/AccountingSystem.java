@@ -51,6 +51,26 @@ public class AccountingSystem {
         return balance;
     }
 
+    public int getTotalIncome() {
+        int totalIncome = 0;
+        for (Transaction record : records) {
+            if (record instanceof Income) {
+                totalIncome += record.getAmount();
+            }
+        }
+        return totalIncome;
+    }
+
+    public int getTotalExpense() {
+        int totalExpense = 0;
+        for (Transaction record : records) {
+            if (record instanceof Expense) {
+                totalExpense += record.getAmount();
+            }
+        }
+        return totalExpense;
+    }
+
     public boolean isValidCategory(String category) {
         return isIncomeCategory(category) || isExpenseCategory(category);
     }
